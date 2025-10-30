@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>My Recipe Book</title>
+    <style> 
+      body {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background-color: maroon;
+            text-align: center;
+            margin: 0
+            }
+          h1 {
+            color: black;
+          }
+          p {
+            font-size: 20px;
+            color: white;
+          }
+          </style>
+          </head>
+    <body>     
+    <h1>Welcome to <%= siteTitle %>!</h1>
+    <p>Find your favorite recipes here 
+        or share one of your own!</p>
+      <p>Hello, <%= currentUser %>!</p>
+        <!-- <% if (true) { %>
+  <p>This shows up!</p>
+<% } else { %>
+  <p>Something else!</p>
+<% } %> --> <!--scriptlet and output tags.-->
+  </body>
+</html>
+
+<!--ejs template file-->
