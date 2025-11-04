@@ -36,18 +36,43 @@
     </style>
 
 </head>
+<body>
+  
+  <h1>Edit <%= recipe.name %></h1>
+  <form action="/recipes" method="POST"></form>
+    <label for="name">Name:</label>
+    <input type="text" name="name" id="name" />
+
+    <label for="isDelicious">delicious?</label>
+    <input type="checkbox" name="isDeliccous" id="isDelicious" />
+    
+    <button type="submit">Update Recipe</button>
+  </form>
+  <a href="/recipes">Back to Recipes</a>
+</body>
 
 <body>
-  <h1>Edit <%= recipe.name %></h1>
+
+
+app.get("/recipes/:recipeId/edit", async (req, res) => {
+  const foundRecipe = await Recipe.findById(req.params.fruitId);
+  res.render("recipes/edit.ejs", {
+    fruit: foundRecipe,
+  });
+});
+
+  
   
 <form action="/recipes/<%=recipe._id%>?_method=PUT" method="POST">
   <label for="name">Name:</label>
   <input type="text" name="name" id="name" />
+
+
   <label for="isDelicious">Delicious?</label>
   <input type="text" name="name" value="<%= recipe.name %>" />
-   <input type="checkbox" name="isDelicious" <% if (recipes.isDelicious) { %>checked<% } %> />
+   <input type="checkbox" name="isDelicious" <% if (recipe.isDelicious) { %>checked<% } %> />
 
-  <button type="submit">Update recipe</button>
+  <button type="submit">Update Recipe</button>
 </form>
 
 

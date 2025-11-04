@@ -45,18 +45,13 @@ app.get("/recipes/:recipeId", async (req, res) => {
   const foundRecipe = await recipe.findById(req.params.recipeId);
   res.render("recipes/show.ejs", {recipe: foundRecipe});
   
-});app.get("/recipe/:recipeId/edit", async (req, res) => {
-  const foundrecipe = await reco[e].findById(req.params.recipeId);
-  res.render("recipe/edit.ejs", {
-    recipe: foundRecipe,
-  });
+// });app.get("/recipe/:recipeId/edit", async (req, res) => {
+//   const foundrecipe = await reco[e].findById(req.params.recipeId);
+//   res.render("recipe/edit.ejs", {
+//     recipe: foundRecipe,
+//   });
 });
 
-app.get("/recipe/:recipeId/edit", async (req, res) => {
-  const foundRecipe = await Recipe.findById(req.params.recipeId);
-  console.log(foundrecipe);
-  res.send(`This is the edit route for ${foundRecipe.name}`);
-});
 
 
 app.post("/recipes", async (req, res) => {
@@ -80,26 +75,31 @@ app.delete("/recipes/:recipeId", async(req, res) => {
 
 
 
-app.put("/recipes/:recipeId", async (req, res) => {
+
+
+app.get("/recipes/:recipeId/edit", async (req, res) => {
+  const foundRecipe = await recipe.findById(req.params.recipeId);
+  console.log(foundRecipe);
+  res.render("recipes/edit.ejs", {
+    recipe: foundRecipe,
+  });
+});
+
+app.put("/recipe/:recipeId", async (req, res) => {
   if (req.body.isDelicious === "on") {
     req.body.isDelicious = true;
   } else {
     req.body.isDelicious = false;
   }
   
-  await Recipe.findByIdAndUpdate(req.params.recipeId, req.body);
+  await recipe.findByIdAndUpdate(req.params.recipeId, req.body);
 
   res.redirect(`/recipes/${req.params.recipeId}`);
 });
 
-
-
-
-
 app.listen(3000, () => {
   console.log('Listening on port 3000');
-});
-
+});       
 
 
 
