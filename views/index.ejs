@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <title>My Recipe Book</title>
-    <style> 
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipe App</title>
+     
+  <>
+  <style> 
       body {
             display: flex;
             flex-direction: column;
@@ -13,7 +16,7 @@
             font-family: Arial, sans-serif;
             background-color: maroon;
             text-align: center;
-            margin: 0
+            margin: 0;
             }
           h1 {
             color: black;
@@ -25,16 +28,17 @@
           </style>
           </head>
     <body>     
-    <h1>Welcome to <%= siteTitle %>!</h1>
+   
+  <body>
+    <h1>Welcome to the Recipe app!</h1>
+    <p>An app for collecting or finding your favorite recipes.</p
     <p>Find your favorite recipes here 
         or share one of your own!</p>
+    <a href="/recipes">View All Recipes</a><br>
+    <a href="/recipes/new">Add New Recipe</a> 
+    <% if (typeof currentUser !== "undefined") { %>
       <p>Hello, <%= currentUser %>!</p>
-        <!-- <% if (true) { %>
-  <p>This shows up!</p>
-<% } else { %>
-  <p>Something else!</p>
-<% } %> --> <!--scriptlet and output tags.-->
+       <% } %> 
   </body>
+  
 </html>
-
-<!--ejs template file-->

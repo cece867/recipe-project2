@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Recipe App</title>
+
+<style> 
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+        background-color: maroon;
+        text-align: center;
+        margin: 0;
+      }
+      h1 {
+        color: black;
+      }
+      p {
+        font-size: 20px;
+        color: white;
+      }
+      a {
+        color: yellow;
+        text-decoration: none;
+        margin: 10px;
+        font-size: 18px;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+    </style>
+
+</head>
+
+<body>
+  <h1>Edit <%= recipe.name %></h1>
+  
+<form action="/recipes/<%=recipe._id%>?_method=PUT" method="POST">
+  <label for="name">Name:</label>
+  <input type="text" name="name" id="name" />
+  <label for="isDelicious">Delicious?</label>
+  <input type="text" name="name" value="<%= recipe.name %>" />
+   <input type="checkbox" name="isDelicious" <% if (recipes.isDelicious) { %>checked<% } %> />
+
+  <button type="submit">Update recipe</button>
+</form>
+
+
+
+  <a href="/recipes">Back to Recipes</a>
+</body>
+</html>
