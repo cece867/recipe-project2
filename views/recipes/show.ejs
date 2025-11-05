@@ -27,10 +27,21 @@
           </head>
   </head>
   <body>
-    <h1><%= recipe.name %></h1>  
+    <h1><%= recipe.name %></h1>
+    <p>Prep Time: <%= recipe.prepTime %></p>
+<p>Cook Time: <%= recipe.cookTime %></p>
+
+<h2>Ingredients:</h2>
+<ul>
+  <% recipe.ingredients.forEach(ingredient => { %>
+    <li><%= ingredient %></li>
+  <% }) %>
+</ul>
+    
   <% if (recipe.isDelicious) { %>
+    
     <p>This recipe in no bake.
-   </p>else This recipe requires baking 
+   </p>This recipe requires baking 
   <% } else { %>
     <p>This recipe has long prep time!</p>
   <% } %>
@@ -47,5 +58,3 @@
  
   </body>
 </html>
-
-  

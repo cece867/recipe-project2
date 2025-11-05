@@ -31,11 +31,14 @@
     <% recipes.forEach(recipe => { %>
       <li>
          <a href="/recipes/<%= recipe._id %>"> <%= recipe.name %> </a>
-         <a href="/recipes/new">Add New Recipe</a>
-         <a href="/recipes">Browse Recipes</a>
+         
     </li>
     <% }); %>
   </ul>
+         <a href="/recipes/new">Add New Recipe</a>
+         <a href="/recipes">Browse Recipes</a>
+
+
 </body>
 
 
